@@ -45,4 +45,7 @@
 [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
 Error: Process completed with exit code 1.
 ```
+### Étape 9
 
+``curl.exe localhost:8082/version``
+→ ``{"version":"0.1.0-SNAPSHOT"}``
