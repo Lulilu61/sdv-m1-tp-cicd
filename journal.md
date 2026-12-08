@@ -49,3 +49,9 @@ Error: Process completed with exit code 1.
 
 ``curl.exe localhost:8082/version``
 → ``{"version":"0.1.0-SNAPSHOT"}``
+
+### Étape 10
+
+Le job est vert malgré la modification de ci.yml.
+
+Build(25) → Step "Publier le jar" → ``Warning: No files were found with the provided path: dossier-inexistant/demo-cicd-*.jar. No artifacts will be uploaded.``
