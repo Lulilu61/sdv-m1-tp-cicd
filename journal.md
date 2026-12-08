@@ -55,3 +55,20 @@ Error: Process completed with exit code 1.
 Le job est vert malgré la modification de ci.yml.
 
 Build(25) → Step "Publier le jar" → ``Warning: No files were found with the provided path: dossier-inexistant/demo-cicd-*.jar. No artifacts will be uploaded.``
+
+
+## TP 08
+
+| Moment  | Tests | Couverture `Version` | Couverture `App` |
+| ------- | ----- | -------------------- | ---------------- |
+| étape 2 | 4     | 72%              | 0%           |
+| étape 6 | 7    | 72%                    | 0%                 |
+| étape 8 | 10    | 96%                   | 0%               |
+
+### Étape 7 :
+
+**Prédiction :** Comme on a mis en paramètre `<minimum>0.80</minimum>` et que http://localhost:63342/sdv-M1-tp-cicd/demo-cicd/target/site/jacoco/org.sebsy.cicd/Version.html affiche 72%, on va avoir un BUILD FAILURE.
+
+**Résultat :**
+``Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]``
+

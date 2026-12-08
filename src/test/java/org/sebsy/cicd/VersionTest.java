@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 /** Arrange / Act / Assert, one behaviour per test — the shape the labs extend. */
 class VersionTest {
 
+  private static final Version V_1_4_2 = Version.parse("1.4.2");
+
   @Test
   @DisplayName("parse reads MAJOR.MINOR.PATCH")
   void parse_reads_the_three_numbers() {
@@ -23,7 +25,7 @@ class VersionTest {
   @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
-    Version next = Version.parse("1.4.2").nextMinor();
+    Version next = V_1_4_2.nextMinor();
 
     assertEquals("1.5.0", next.toString());
   }
@@ -38,5 +40,51 @@ class VersionTest {
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  @DisplayName("a breaking change resets minor and patch")
+  void next_major_resets_minor_and_patch() {
+    Version next = V_1_4_2.nextMajor();
+    assertEquals("2.0.0", next.toString());
+  }
+
+  @Test
+  @DisplayName("the smallest version is accepted")
+  void parse_accepts_zero() {
+    Version version = Version.parse("0.0.0");
+
+    assertEquals(0, version.major());
+    assertEquals(0, version.minor());
+    assertEquals(0, version.patch());
+  }
+
+  @Test
+  @DisplayName("a higher major wins, whatever minor and patch say")
+  void higher_major_wins() {
+    Version deux = Version.parse("2.0.0");
+    Version presque = Version.parse("1.99.99");
+
+    assertTrue(deux.compareTo(presque) > 0);
+  }
+
+  @Test
+  @DisplayName("a fix only moves the patch")
+  void next_patch_moves_only_the_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
+  @DisplayName("a negative number is rejected")
+  void negative_number_is_rejected() {
+    assertThrows(IllegalArgumentException.class, () -> new Version(-1, 0, 0));
+  }
+
+  @Test
+  @DisplayName("non-numeric parts are rejected")
+  void parse_rejects_letters() {
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("a.b.c"));
   }
 }
