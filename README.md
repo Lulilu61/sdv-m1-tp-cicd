@@ -1,3 +1,7 @@
+![CI](https://github.com/Lulilu61/sdv-m1-tp-cicd/actions/workflows/ci.yml/badge.svg)
+
+# demo-cicd — projet de départ du module CI/CD
+…
 # demo-cicd — projet de départ du module CI/CD
 
 Projet SDV M1 - Fanny Beuve
