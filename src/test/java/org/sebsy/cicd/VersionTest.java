@@ -46,7 +46,7 @@ class VersionTest {
   @DisplayName("a breaking change resets minor and patch")
   void next_major_resets_minor_and_patch() {
     Version next = V_1_4_2.nextMajor();
-    assertEquals("2.0.0", next.toString());
+    assertEquals("3.0.0", next.toString());   // erreur volontaire
   }
 
   @Test
