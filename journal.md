@@ -211,3 +211,11 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+# TP10 : Sécurité : Trivy, épinglage & SBOM
+
+`git ls-remote --tags https://github.com/aquasecurity/trivy-action 'v0.36.0*'` :
+```text
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8        refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
+```
