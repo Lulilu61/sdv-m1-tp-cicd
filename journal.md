@@ -72,3 +72,46 @@ Build(25) → Step "Publier le jar" → ``Warning: No files were found with the 
 **Résultat :**
 ``Failed to execute goal org.jacoco:jacoco-maven-plugin:0.8.15:check (check) on project demo-cicd: Coverage checks have not been met. See log for details. -> [Help 1]``
 
+### Étapes 12 et 13 :
+**Modification de la méthode health() dans App.java**
+
+**En local :**
+
+`` >>> spotbugs:4.10.4.1:check``
+
+``BugInstance size is 1
+[INFO] Error size is 0
+[INFO] Total bugs: 1
+[ERROR] Low: Comparaison d'objets String utilisant == ou != dans org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 39] ES_COMPARING_STRINGS_WITH_EQ``
+
+``BUILD FAILURE``
+
+**Après le push :**
+- CI / build (21) (pull_request)Failing after 34s
+- CI / build (25) (pull_request)Failing after 39s
+
+**Details :**
+
+→ Compiler et tester :
+
+``>>> spotbugs:4.10.4.1:check``
+
+``[INFO] BugInstance size is 1
+[INFO] Error size is 0
+[INFO] Total bugs: 1
+[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 39] ES_COMPARING_STRINGS_WITH_EQ``
+
+### Étape 18 :
+
+**Prédiction :**
+
+On a enlevé un test donc la couverture de test risque de passer en dessous du seuil minimum, donc possiblement les checks ne passeront plus. Et avec la mise en place des ruleset le bouton fusion ne devrait plus être cliquable.
+
+**Résultat :**
+
+```text
+All checks have failed
+2 failing checks
+CI / build (21) (pull_request) Failing after 10s
+CI / build (25) (pull_request) Failing after 12s
+No conflicts with base branch```
