@@ -114,4 +114,79 @@ All checks have failed
 2 failing checks
 CI / build (21) (pull_request) Failing after 10s
 CI / build (25) (pull_request) Failing after 12s
-No conflicts with base branch```
+No conflicts with base branch
+```
+
+## TP 09
+
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         |    443 MB disque / 109 MB compressé    |
+| taille de `maven:3.9-eclipse-temurin-25`      |    694 MB disque / 181 MB compressé|
+| contexte avant `.dockerignore` (étape 5)      |    10.14kB 0.0s done  |
+| contexte après `.dockerignore`                |    91B 0.0s done   |
+| premier build en CI (étape 7)                 |        |
+| second build en CI                            |        |
+| visibilité du paquet à sa création (étape 12) |        |
+
+### Étape 4:
+
+**Prédiction :**
+- **Modification App.java :** les dépendances ne seront pas retéléchargées donc la commande `docker build --progress=plain -t demo-cicd:local .` sera assez rapide dans son exécution.
+- **Modification du pom.xml (dans la description) :** Maven retélécharge toutes les dépendances, le build sera plus long.
+
+**Résultats :**
+
+- **Modification App.java :**
+```text
+[build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
+#8 resolve docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976 0.1s done
+#8 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 3.23kB 0.0s done
+#6 DONE 0.0s
+
+#9 [build 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [build 3/6] COPY pom.xml .
+#10 CACHED
+
+#11 [build 4/6] RUN mvn -B dependency:go-offline
+#11 CACHED
+
+#12 [build 5/6] COPY src ./src
+#12 DONE 0.1s
+
+#13 [build 6/6] RUN mvn -B clean package -DskipTests
+```
+
+- **Moddification pom.xml :**
+```text
+#7 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
+#7 resolve docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976 0.1s done
+#7 DONE 0.1s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [build 3/6] COPY pom.xml .
+#9 DONE 0.1s
+
+#10 [build 4/6] RUN mvn -B dependency:go-offline
+#10 DONE 53.9s
+
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.3s
+
+#12 [build 6/6] RUN mvn -B clean package -DskipTests
+#12 7.852 [INFO] Replacing original artifact with shaded artifact.
+#12 7.853 [INFO] ------------------------------------------------------------------------
+#12 7.853 [INFO] BUILD SUCCESS
+#12 7.853 [INFO] ------------------------------------------------------------------------
+#12 7.857 [INFO] Total time:  4.496 s
+#12 7.858 [INFO] Finished at: 2026-12-09T11:28:38Z
+#12 7.858 [INFO] ------------------------------------------------------------------------
+#12 DONE 8.0s
+```
