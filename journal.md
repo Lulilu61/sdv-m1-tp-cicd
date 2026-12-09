@@ -238,4 +238,10 @@ En mode bloquant (`exit-code: '1'`), le job échoue et l'image n'est pas publié
 
 ## Étape 5
 
-**Prédiction :** le test ne va pas passer au vert pour autant
+**Prédiction :** le test ne va pas passer au vert pour autant car les 3 erreurs HIGH seront toujours là
+
+```text
+│ ghcr.io/lulilu61/sdv-m1-tp-cicd:ci (ubuntu 24.04) │ ubuntu │ 3 │
+│ app/app.jar                                       │ jar    │ 0 │
+│ libc-bin │ CVE-2026-136270 │ HIGH │ fixed │ 2.39-0ubuntu8.12 │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and …
+```
