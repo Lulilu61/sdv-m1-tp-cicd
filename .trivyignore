@@ -1,0 +1,3 @@
+# libc-bin (image de base Ubuntu 24.04) : correctif publié par Ubuntu, pas encore intégré à eclipse-temurin:25-jre-noble.
+# Le service n'utilise pas OUTPUT_CHARSET. Décision : Lucie, 2026-12-10. À revoir à l'expiration.
+CVE-2026-136270 exp:2027-01-31
