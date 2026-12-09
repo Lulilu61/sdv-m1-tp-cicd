@@ -125,8 +125,8 @@ No conflicts with base branch
 | taille de `maven:3.9-eclipse-temurin-25`      |    694 MB disque / 181 MB compressé|
 | contexte avant `.dockerignore` (étape 5)      |    10.14kB 0.0s done  |
 | contexte après `.dockerignore`                |    91B 0.0s done   |
-| premier build en CI (étape 7)                 |        |
-| second build en CI                            |        |
+| premier build en CI (étape 7)                 |    60s|
+| second build en CI                            |    33s  |
 | visibilité du paquet à sa création (étape 12) |        |
 
 ### Étape 4:
@@ -189,4 +189,25 @@ No conflicts with base branch
 #12 7.858 [INFO] Finished at: 2026-12-09T11:28:38Z
 #12 7.858 [INFO] ------------------------------------------------------------------------
 #12 DONE 8.0s
+```
+
+### Étape 9 : smoke test rouge
+
+**Prédiction :** smoke test va être rouge donc le build ne va pas passer
+
+**Résultat :**
+```text
+Run docker run -d --name app -p 8080:8080 -e HEALTH=down "$IMAGE:ci"
+  docker run -d --name app -p 8080:8080 -e HEALTH=down "$IMAGE:ci"
+  for i in $(seq 1 15); do curl -fs localhost:8080/health && break || sleep 1; done
+  curl -fsS http://localhost:8080/health | grep -q '"UP"' \
+    || { docker logs app; echo "::error::/health KO"; exit 1; }
+  docker rm -f app
+  shell: /usr/bin/bash -e {0}
+  env:
+    IMAGE: ghcr.io/lulilu61/sdv-m1-tp-cicd
+30bdfbd33d60765218d8ef80956a00696725e75bfb9dddbbae273a6ff00b208c
+curl: (22) The requested URL returned error: 503
+Error: /health KO
+Error: Process completed with exit code 1.
 ```
