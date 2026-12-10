@@ -292,3 +292,19 @@ JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux
 12h10 : 0 check sur la Release PR (2 workflows en attente d'approbation, aucun lancé).
 
 Du fait de la règle anti-boucle, la PR générée par Github (release-please) ne lance pas les checks, si je réouvrais la PR, les 4 checks (build-21, build-25, image et ci) se lanceraient normalement.
+
+## Étape 8 
+15:48 : 
+checks réels après réouverture : 4
+
+## Étape 9 
+
+- Tags : 1.0.0
+- Changelog : 
+```text
+Changelog
+1.0.0 (2026-12-10)
+⚠ BREAKING CHANGES
+changement incompatible pour le TP 11 (#23)
+```
+- image.yml lancé sur le tag v1.0.0 : non. Le tag a été poussé par release-please avec le GITHUB_TOKEN, qui ne déclenche aucun autre workflow.
