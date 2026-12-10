@@ -245,3 +245,22 @@ En mode bloquant (`exit-code: '1'`), le job échoue et l'image n'est pas publié
 │ app/app.jar                                       │ jar    │ 0 │
 │ libc-bin │ CVE-2026-136270 │ HIGH │ fixed │ 2.39-0ubuntu8.12 │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and …
 ```
+## Étape 10
+
+``git grep -n "uses:" -- .github/workflows``
+
+```text
+.github/workflows/ci.yml:24:        uses: actions/checkout@v5
+.github/workflows/ci.yml:27:        uses: actions/setup-java@v5
+.github/workflows/ci.yml:38:        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+.github/workflows/ci.yml:46:        uses: actions/upload-artifact@v7
+.github/workflows/image.yml:20:        uses: actions/checkout@v5
+.github/workflows/image.yml:26:        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+.github/workflows/image.yml:29:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+.github/workflows/image.yml:47:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:59:        uses: github/codeql-action/upload-sarif@v4
+.github/workflows/image.yml:65:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:75:        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+.github/workflows/image.yml:83:        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+.github/workflows/image.yml:92:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+```
