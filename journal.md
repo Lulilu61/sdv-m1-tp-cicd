@@ -279,32 +279,42 @@ JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux
 
 # TP 11
 
-## Étapes 4,5 et 6
+## Note 1 : versions calculées (étapes 4, 5 et 6)
 
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
-| `fix: modification readme.md et journal.md`     | 0.1.1 (10:50)              |      0.1.1    |
-| `feat: …`    | 0.2.0 (11:41)                    |      0.2.0            |
-| `feat!: …`   | 1.0.0 (12:05)              |      1.0.0          |
+| `fix: modification readme.md et journal.md` | 0.1.1 (10:50) | 0.1.1 |
+| `feat: section d'utilisation dans le README` | 0.2.0 (11:41) | 0.2.0 |
+| `feat!: changement incompatible pour le TP 11` | 1.0.0 (12:05) | 1.0.0 |
 
-## Étape 7 
+- Première PR feat! fusionnée sous le titre « Tp11 breaking » (#22) : sans type, ignorée par release-please ; refaite en #23 avec le bon titre.
 
-12h10 : 0 check sur la Release PR (2 workflows en attente d'approbation, aucun lancé).
+## Note 2 : checks de la Release PR (étapes 7 et 8)
 
-Du fait de la règle anti-boucle, la PR générée par Github (release-please) ne lance pas les checks, si je réouvrais la PR, les 4 checks (build-21, build-25, image et ci) se lanceraient normalement.
+- 12:10 : 0 check sur la Release PR (2 workflows en attente d'approbation, aucun lancé), à cause de la règle anti-boucle du GITHUB_TOKEN. Prédiction après réouverture : 4 checks (CI / build (21), CI / build (25), Image / image, Code scanning results / Trivy).
+- 15:48 : 4 checks réels après réouverture. Prédiction juste.
 
-## Étape 8 
-15:48 : 
-checks réels après réouverture : 4
+## Note 3 : première release (étape 9)
 
-## Étape 9 
+- Tag : v1.0.0
+- Début du CHANGELOG :
 
-- Tags : 1.0.0
-- Changelog : 
 ```text
-Changelog
-1.0.0 (2026-12-10)
-⚠ BREAKING CHANGES
-changement incompatible pour le TP 11 (#23)
+# Changelog
+## 1.0.0 (2026-12-10)
+### ⚠ BREAKING CHANGES
 ```
+
 - image.yml lancé sur le tag v1.0.0 : non. Le tag a été poussé par release-please avec le GITHUB_TOKEN, qui ne déclenche aucun autre workflow.
+
+## Note 4 : release à la main (étapes 13 et 14)
+
+```text
+What's Changed
+* fix: précision dans le README by @Lulilu61 in #25
+* chore(main): release 1.0.1 by @github-actions[bot] in #26
+Full Changelog: v1.0.0...v0.0.1-test
+```
+
+- Le CHANGELOG porte un numéro de version calculé et daté, et range les changements par type (Bug Fixes, Features, Breaking changes). Les notes générées listent toutes les PR en vrac, y compris la PR de release.
+- image.yml s'est lancé sur le tag v0.0.1-test : créé avec mon jeton (gh), pas avec le GITHUB_TOKEN.
