@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/Lulilu61/sdv-m1-tp-cicd/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+
+### Documentation
+
+* journal du TP 11 ([#27](https://github.com/Lulilu61/sdv-m1-tp-cicd/issues/27)) ([442bf49](https://github.com/Lulilu61/sdv-m1-tp-cicd/commit/442bf499a4dde40e02b0a22bc48e3c84dcd8f690))
+
 ## [1.0.1](https://github.com/Lulilu61/sdv-m1-tp-cicd/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 
