@@ -68,6 +68,7 @@ jobs:
           severity: 'HIGH,CRITICAL'
           exit-code: '1'
           format: 'table'
+          limit-severities-for-sarif: true
 
       - name: Connexion à GHCR
         if: github.event_name == 'push'
