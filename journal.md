@@ -283,6 +283,6 @@ JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux
 
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
-| `fix: …`     |                          |                  |
-| `feat: …`    |                          |                  |
-| `feat!: …`   |                          |                  |
+| `fix: modification readme.md et journal.md`     | 0.1.1 (10:50)              |      0.1.1    |
+| `feat: …`    | 0.2.0                        |                  |
+| `feat!: …`   | 1.0.0                       |                  |

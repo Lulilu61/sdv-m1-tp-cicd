@@ -4,7 +4,7 @@
 
 Projet SDV M1 - Fanny Beuve
 
-(modification TP11 étape 4 - fix)
+(modification TP11 étape 5 - feat)
 
 Service Java minimal : il sert à faire tourner une chaîne d'intégration, pas à impressionner. Vous
 le récupérez au TP 07 et il vous suit jusqu'au TP 13.
