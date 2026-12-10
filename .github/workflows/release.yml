@@ -29,7 +29,7 @@ jobs:
       packages: write
     steps:
       - name: Récupérer le code de la version
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.release.outputs.tag_name }}
 
