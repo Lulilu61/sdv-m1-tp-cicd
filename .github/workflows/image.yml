@@ -2,6 +2,7 @@ name: Image
 
 on:
   push:
+    tags: ['v*']
     branches: [main]
   pull_request:
 
@@ -86,6 +87,9 @@ jobs:
           tags: |
             type=sha
             type=ref,event=branch
+            type=semver
+            pattern={{version}}
+            
 
       - name: Publier l'image
         if: github.event_name == 'push'
