@@ -264,3 +264,15 @@ En mode bloquant (`exit-code: '1'`), le job échoue et l'image n'est pas publié
 .github/workflows/image.yml:83:        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
 .github/workflows/image.yml:92:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
 ```
+
+## Le SBOM
+
+```text
+target\bom.json:134:      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar",
+(Get-Content target/bom.json -Raw | ConvertFrom-Json).components.Count
+2
+Select-String -Path target/bom.json -Pattern "junit"   → aucune ligne
+```
+
+Le SBOM liste 2 composants (log4j-core et log4j-api) ; log4j-core y figure en 2.26.1 avec son purl.
+JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux tests et n'est pas livrée dans le jar.
