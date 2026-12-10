@@ -279,10 +279,16 @@ JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux
 
 # TP 11
 
-### Note 1 : versions calculées
+## Étapes 4,5 et 6
 
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
 | `fix: modification readme.md et journal.md`     | 0.1.1 (10:50)              |      0.1.1    |
 | `feat: …`    | 0.2.0 (11:41)                    |      0.2.0            |
-| `feat!: …`   | 1.0.0 (                 |               |
+| `feat!: …`   | 1.0.0 (12:05)              |      1.0.0          |
+
+## Étape 7 
+
+12h10 : 0 check sur la Release PR (2 workflows en attente d'approbation, aucun lancé).
+
+Du fait de la règle anti-boucle, la PR générée par Github (release-please) ne lance pas les checks, si je réouvrais la PR, les 4 checks (build-21, build-25, image et ci) se lanceraient normalement.
