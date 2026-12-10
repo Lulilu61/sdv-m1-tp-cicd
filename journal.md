@@ -276,3 +276,13 @@ Select-String -Path target/bom.json -Pattern "junit"   → aucune ligne
 
 Le SBOM liste 2 composants (log4j-core et log4j-api) ; log4j-core y figure en 2.26.1 avec son purl.
 JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux tests et n'est pas livrée dans le jar.
+
+# TP 11
+
+### Note 1 : versions calculées
+
+| PR fusionnée | Version attendue (heure) | Version proposée |
+| ------------ | ------------------------ | ---------------- |
+| `fix: …`     |                          |                  |
+| `feat: …`    |                          |                  |
+| `feat!: …`   |                          |                  |
