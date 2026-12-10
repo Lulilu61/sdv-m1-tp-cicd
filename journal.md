@@ -211,3 +211,68 @@ curl: (22) The requested URL returned error: 503
 Error: /health KO
 Error: Process completed with exit code 1.
 ```
+
+# TP 10
+
+## Étape 1
+
+```text
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8        refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25        refs/tags/v0.36.0^{}
+```
+
+La ligne `^{}` (`ed142fd…`) désigne le commit : c'est elle qui va dans `uses:`.
+La première désigne l'objet du tag annoté lui-même, pas le code.
+
+## Étape 2
+
+```text
+org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed │ 2.14.1 │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs …
+Total: 3 (HIGH: 3, CRITICAL: 0)
+Total: 3 (HIGH: 1, CRITICAL: 2)
+```
+
+6 vulnérabilités au total : 3 HIGH dans le système Ubuntu de l'image, 3 dans le jar (dont 2 CRITICAL, dans log4j-core).
+Build, tests et smoke test étaient verts : aucune barrière ne regardait les failles connues des dépendances.
+En mode bloquant (`exit-code: '1'`), le job échoue et l'image n'est pas publiée.
+
+## Étape 5
+
+**Prédiction :** le test ne va pas passer au vert pour autant car les 3 erreurs HIGH seront toujours là
+
+```text
+│ ghcr.io/lulilu61/sdv-m1-tp-cicd:ci (ubuntu 24.04) │ ubuntu │ 3 │
+│ app/app.jar                                       │ jar    │ 0 │
+│ libc-bin │ CVE-2026-136270 │ HIGH │ fixed │ 2.39-0ubuntu8.12 │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and …
+```
+## Étape 10
+
+``git grep -n "uses:" -- .github/workflows``
+
+```text
+.github/workflows/ci.yml:24:        uses: actions/checkout@v5
+.github/workflows/ci.yml:27:        uses: actions/setup-java@v5
+.github/workflows/ci.yml:38:        uses: dorny/test-reporter@d1b5dff021aa968b288b02285a8bf47471c5928a  # v3.2.0
+.github/workflows/ci.yml:46:        uses: actions/upload-artifact@v7
+.github/workflows/image.yml:20:        uses: actions/checkout@v5
+.github/workflows/image.yml:26:        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+.github/workflows/image.yml:29:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+.github/workflows/image.yml:47:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:59:        uses: github/codeql-action/upload-sarif@v4
+.github/workflows/image.yml:65:        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+.github/workflows/image.yml:75:        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+.github/workflows/image.yml:83:        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+.github/workflows/image.yml:92:        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+```
+
+## Le SBOM
+
+```text
+target\bom.json:134:      "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar",
+(Get-Content target/bom.json -Raw | ConvertFrom-Json).components.Count
+2
+Select-String -Path target/bom.json -Pattern "junit"   → aucune ligne
+```
+
+Le SBOM liste 2 composants (log4j-core et log4j-api) ; log4j-core y figure en 2.26.1 avec son purl.
+JUnit en est absent : sa dépendance est en `<scope>test</scope>`, elle sert aux tests et n'est pas livrée dans le jar.

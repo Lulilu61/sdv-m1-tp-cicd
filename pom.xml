@@ -22,7 +22,7 @@
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
-    <log4j.version>2.14.1</log4j.version>
+    <log4j.version>2.26.1</log4j.version>
   </properties>
 
   <dependencies>
@@ -174,6 +174,24 @@
             <id>spotbugs-check</id>
             <phase>verify</phase>
             <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.3</version>
+        <configuration>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+        </configuration>
+        <executions>
+          <execution>
+            <id>sbom</id>
+            <phase>package</phase>
+            <goals>
+              <goal>makeBom</goal>
+            </goals>
           </execution>
         </executions>
       </plugin>
