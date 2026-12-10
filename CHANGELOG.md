@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/Lulilu61/sdv-m1-tp-cicd/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* précision dans le README ([#25](https://github.com/Lulilu61/sdv-m1-tp-cicd/issues/25)) ([8682ff2](https://github.com/Lulilu61/sdv-m1-tp-cicd/commit/8682ff22a089aaa2f1282b512673fb4ec56453f2))
+
 ## [1.0.0](https://github.com/Lulilu61/sdv-m1-tp-cicd/compare/v0.1.0...v1.0.0) (2026-12-10)
 
 
